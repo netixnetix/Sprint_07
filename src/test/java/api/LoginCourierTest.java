@@ -7,19 +7,22 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import steps.CourierSteps;
-import static steps.FakerData.FirstName;
-import static steps.FakerData.Login;
-import static steps.FakerData.Pwd;
+import static steps.FakerData.firstName;
+import static steps.FakerData.login;
+import static steps.FakerData.pwd;
 
 
 public class LoginCourierTest {
-    String login = Login();
-    String password = Pwd();
-    String firstName = FirstName();
+    String login = null;
+    String password = null;
+    String firstName = null;
 
     @BeforeEach
     public void setUp() {
         ApiConfig.setUp();
+        login = login();
+        password = pwd();
+        firstName = firstName();
     }
 
     @AfterEach

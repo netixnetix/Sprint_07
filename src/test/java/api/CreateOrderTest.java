@@ -17,24 +17,17 @@ public class CreateOrderTest {
 
     private Response response;
 
-
     @BeforeEach
     public void setUp() {
         ApiConfig.setUp();
     }
 
-    @AfterEach
-    public void cleanUp() {
-        if (response != null) {
-            OrderStep.cleanUp(response);
-        }
-    }
 
     @ParameterizedTest
-    @MethodSource("testData.OrdersData#provideData")
+    @MethodSource("testdata.OrdersData#provideData")
     @DisplayName("Успешное создание заказа с валидными данными")
     @Description("Параметризованный тест: создание заказа возвращает 201 и track в ответе")
-    public void fieldIsRequiredForCreateCourier(
+    public void fieldIsRequiredForCreateOrder(
             String firstName,
             String lastName,
             String address,
@@ -46,7 +39,7 @@ public class CreateOrderTest {
             List<String> color)
 
     {
-        Response response = OrderStep.createOrder(firstName, lastName, address, metroStation, phone, rentTime, deliveryDate, color, comment);
+        response = OrderStep.createOrder(firstName, lastName, address, metroStation, phone, rentTime, deliveryDate, color, comment);
         OrderStep.checkOrderCreated(response);
     }
 

@@ -5,16 +5,19 @@ import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import models.Courier;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
 
 import static io.restassured.RestAssured.given;
+import static org.apache.http.HttpStatus.*;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
 
 public class CourierSteps {
 
+
     @Step("Создать курьера")
-    public static Response createCourier(String Login, String password, String firstName) {
-        Courier newCourier = new Courier(Login, password, firstName);
+    public static Response createCourier(String login, String password, String firstName) {
+        Courier newCourier = new Courier(login, password, firstName);
         Response response =
                 given()
                         .contentType(ContentType.JSON)
@@ -22,15 +25,16 @@ public class CourierSteps {
                         .when()
                         .post("/api/v1/courier");
         return response;
+
     }
 
     @Step("Войти курьером")
-    public static Response loginCourier(String Login, String password) {
-        String loginData = "{\"login\": \"" + Login + "\", \"password\": \"" + password + "\"}";
+    public static Response loginCourier(String login, String password) {
+        Courier loginRequest = new Courier(login, password);
         Response loginResponse =
                 given()
                         .contentType(ContentType.JSON)
-                        .body(loginData)
+                        .body(loginRequest)
                         .when()
                         .post("/api/v1/courier/login");
         return loginResponse;
@@ -41,7 +45,7 @@ public class CourierSteps {
         response.then()
                 .log().ifValidationFails()
                 .assertThat()
-                .statusCode(201)
+                .statusCode(SC_CREATED)
                 .and().body("ok", equalTo(true));
     }
 
@@ -50,7 +54,7 @@ public class CourierSteps {
         response.then()
                 .log().ifValidationFails()
                 .assertThat()
-                .statusCode(409)
+                .statusCode(SC_CONFLICT)
                 .and().body("message", equalTo("Этот логин уже используется. Попробуйте другой."));
     }
 
@@ -59,7 +63,7 @@ public class CourierSteps {
         response.then()
                 .log().ifValidationFails()
                 .assertThat()
-                .statusCode(400)
+                .statusCode(SC_BAD_REQUEST)
                 .and().body("message", equalTo("Недостаточно данных для создания учетной записи"));
     }
 
@@ -68,7 +72,7 @@ public class CourierSteps {
         response.then()
                 .log().ifValidationFails()
                 .assertThat()
-                .statusCode(200)
+                .statusCode(SC_OK)
                 .and().body("id", notNullValue());
     }
 
@@ -77,7 +81,7 @@ public class CourierSteps {
         response.then()
                 .log().ifValidationFails()
                 .assertThat()
-                .statusCode(404)
+                .statusCode(SC_NOT_FOUND)
                 .and().body("message", equalTo("Учетная запись не найдена"));
     }
 
@@ -86,7 +90,7 @@ public class CourierSteps {
         response.then()
                 .log().ifValidationFails()
                 .assertThat()
-                .statusCode(400)
+                .statusCode(SC_BAD_REQUEST)
                 .and().body("message", equalTo("Недостаточно данных для входа"));
     }
 
@@ -102,7 +106,7 @@ public class CourierSteps {
                     .delete("/api/v1/courier/" + id)
                     .then()
                     .log().ifValidationFails()
-                    .statusCode(200);
+                    .statusCode(SC_OK);
                 },
                 "Не произошло удаление ранее созданного курьера"
         );

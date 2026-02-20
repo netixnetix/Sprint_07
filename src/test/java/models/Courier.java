@@ -1,5 +1,7 @@
 package models;
 
+import lombok.Data;
+@Data
 public class Courier {
     private String login;
     private String password;
@@ -11,28 +13,8 @@ public class Courier {
         this.firstName = firstName;
     }
 
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
+    public Courier(String login, String password) {
+        this.login = login;
         this.password = password;
     }
-
-    public String getLogin() {
-        return login;
-    }
-
-    public void setLogin(String login) {
-        this.login = login;
-    }
-
 }
