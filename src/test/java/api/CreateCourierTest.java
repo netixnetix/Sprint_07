@@ -34,10 +34,10 @@ public class CreateCourierTest {
     @DisplayName("Успешное создание курьера")
     @Description("Создание курьера с валидными login, password, firstName возвращает 201 и ok: true")
     public void createNewCourier() {
-        String Login = login();
-        String Password = login();
+        String login = login();
+        String password = login();
 
-        Response response = CourierSteps.createCourier(Login, Password, firstName());
+        Response response = CourierSteps.createCourier(login, password, firstName());
         CourierSteps.checkCourierCreated(response);
 
     }
